@@ -1,0 +1,42 @@
+{% import '@onedrivestatus/_macros.html.twig' as m %}
+<div class="card">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-cloud me-2"></i>{{ __('OneDrive on this computer', 'onedrivestatus') }}</h3>
+   </div>
+   {% if rows is empty %}
+      <div class="card-body">
+         <p class="text-muted mb-0">{{ __('No report received for this computer. Check that the collector script is deployed.', 'onedrivestatus') }}</p>
+      </div>
+   {% else %}
+      <div class="table-responsive">
+         <table class="table table-hover card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('Windows session', 'onedrivestatus') }}</th>
+                  <th>{{ __('OneDrive account', 'onedrivestatus') }}</th>
+                  <th>{{ __('GLPI user', 'onedrivestatus') }}</th>
+                  <th>{{ __('Client running', 'onedrivestatus') }}</th>
+                  <th>{{ __('Signed in', 'onedrivestatus') }}</th>
+                  <th>{{ __('Sync state', 'onedrivestatus') }}</th>
+                  <th>{{ __('Client version', 'onedrivestatus') }}</th>
+                  <th>{{ __('Last report', 'onedrivestatus') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in rows %}
+                  <tr>
+                     <td><a href="{{ row.detail_link }}">{{ row.windows_user }}</a></td>
+                     <td>{{ m.account(row) }}</td>
+                     <td>{{ row.user_link is not empty ? row.user_link|raw : '-' }}</td>
+                     <td>{{ m.yesno(row.is_running) }}</td>
+                     <td>{{ m.yesno(row.is_signed_in) }}</td>
+                     <td>{{ m.state(row) }}</td>
+                     <td>{{ row.client_version }}</td>
+                     <td>{{ m.freshness(row) }}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+</div>

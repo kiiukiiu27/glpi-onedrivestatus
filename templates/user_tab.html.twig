@@ -1,0 +1,89 @@
+{% import '@onedrivestatus/_macros.html.twig' as m %}
+<div class="card">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-cloud-computing me-2"></i>{{ __('OneDrive in Microsoft 365', 'onedrivestatus') }}</h3>
+   </div>
+   {% if cloud is empty %}
+      <div class="card-body">
+         <p class="text-muted mb-0">
+            {% if graph_enabled %}
+               {{ __('No Microsoft Graph data for this user (UPN not matched or no OneDrive provisioned).', 'onedrivestatus') }}
+            {% else %}
+               {{ __('Microsoft Graph import is not enabled.', 'onedrivestatus') }}
+            {% endif %}
+         </p>
+      </div>
+   {% else %}
+      <div class="table-responsive">
+         <table class="table card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('Account', 'onedrivestatus') }}</th>
+                  <th>{{ __('Last activity', 'onedrivestatus') }}</th>
+                  <th>{{ __('Files', 'onedrivestatus') }}</th>
+                  <th>{{ __('Storage', 'onedrivestatus') }}</th>
+                  <th>{{ __('Data as of', 'onedrivestatus') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in cloud %}
+                  <tr>
+                     <td>
+                        {{ row.upn }}
+                        {% if row.site_url is not empty %}
+                           <br><small><a href="{{ row.site_url }}" target="_blank" rel="noopener noreferrer">{{ __('Open OneDrive', 'onedrivestatus') }}</a></small>
+                        {% endif %}
+                     </td>
+                     <td>
+                        {{ row.last_activity_h is not empty ? row.last_activity_h : __('Never', 'onedrivestatus') }}
+                        {% if row.is_inactive %}<span class="badge bg-warning text-dark">{{ __('Inactive', 'onedrivestatus') }}</span>{% endif %}
+                        {% if row.is_deleted %}<span class="badge bg-danger text-white">{{ __('Deleted', 'onedrivestatus') }}</span>{% endif %}
+                     </td>
+                     <td>{{ __('%1$s active / %2$s', 'onedrivestatus')|format(row.active_file_count ?? 0, row.file_count ?? 0) }}</td>
+                     <td>{{ row.storage_h is not empty ? row.storage_h : '-' }}</td>
+                     <td>{{ row.refresh_h }}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+</div>
+
+<div class="card mt-3">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-device-desktop me-2"></i>{{ __('OneDrive on the user\'s computers', 'onedrivestatus') }}</h3>
+   </div>
+   {% if rows is empty %}
+      <div class="card-body">
+         <p class="text-muted mb-0">{{ __('No computer reports a OneDrive account for this user.', 'onedrivestatus') }}</p>
+      </div>
+   {% else %}
+      <div class="table-responsive">
+         <table class="table table-hover card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('Computer') }}</th>
+                  <th>{{ __('OneDrive account', 'onedrivestatus') }}</th>
+                  <th>{{ __('Client running', 'onedrivestatus') }}</th>
+                  <th>{{ __('Signed in', 'onedrivestatus') }}</th>
+                  <th>{{ __('Sync state', 'onedrivestatus') }}</th>
+                  <th>{{ __('Last report', 'onedrivestatus') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in rows %}
+                  <tr>
+                     <td>{{ row.computer_link is not empty ? row.computer_link|raw : '-' }}</td>
+                     <td>{{ m.account(row) }}</td>
+                     <td>{{ m.yesno(row.is_running) }}</td>
+                     <td>{{ m.yesno(row.is_signed_in) }}</td>
+                     <td>{{ m.state(row) }}</td>
+                     <td>{{ m.freshness(row) }}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+</div>

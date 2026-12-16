@@ -1,0 +1,23 @@
+<div class="card">
+   <div class="card-body">
+      <table class="table mb-3">
+         <tr><th class="w-25">{{ __('Name') }}</th><td>{{ fields.name }}</td></tr>
+         <tr><th>{{ __('Computer') }}</th><td>{{ computer_link is not empty ? computer_link|raw : '-' }}</td></tr>
+         <tr><th>{{ __('Processing', 'onedrivestatus') }}</th><td>{{ fields.state }} — {{ fields.message }}</td></tr>
+         <tr><th>{{ __('Source', 'onedrivestatus') }}</th><td>{{ fields.source }}</td></tr>
+         <tr><th>{{ __('Received on', 'onedrivestatus') }}</th><td>{{ date_h }}</td></tr>
+      </table>
+      <pre class="bg-light p-3 border rounded" style="max-height: 600px; overflow: auto;">{{ pretty }}</pre>
+   </div>
+   {% if canpurge %}
+      <div class="card-footer">
+         <form method="post" action="{{ item.getFormURL() }}">
+            <input type="hidden" name="id" value="{{ fields.id }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" name="purge" value="1" class="btn btn-outline-danger">
+               <i class="ti ti-trash me-1"></i>{{ __('Delete permanently') }}
+            </button>
+         </form>
+      </div>
+   {% endif %}
+</div>

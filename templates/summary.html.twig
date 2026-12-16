@@ -1,0 +1,28 @@
+<div class="container-fluid mb-3">
+   <div class="row g-2">
+      <div class="col-auto">
+         <div class="card card-sm"><div class="card-body py-2">
+            <div class="text-muted small">{{ __('OneDrive accounts', 'onedrivestatus') }}</div>
+            <div class="h2 mb-0">{{ total }}</div>
+         </div></div>
+      </div>
+      {% for tile in tiles %}
+         <div class="col-auto">
+            <a class="card card-sm card-link text-reset" href="{{ tile.url }}">
+               <div class="card-body py-2">
+                  <div class="small"><span class="badge bg-{{ tile.color }} me-1">&nbsp;</span>{{ tile.label }}</div>
+                  <div class="h2 mb-0">{{ tile.count }}</div>
+               </div>
+            </a>
+         </div>
+      {% endfor %}
+      {% if stale_hours > 0 %}
+         <div class="col-auto">
+            <div class="card card-sm"><div class="card-body py-2">
+               <div class="small text-muted">{{ __('No report for more than %d h', 'onedrivestatus')|format(stale_hours) }}</div>
+               <div class="h2 mb-0 {{ stale > 0 ? 'text-warning' : '' }}">{{ stale }}</div>
+            </div></div>
+         </div>
+      {% endif %}
+   </div>
+</div>

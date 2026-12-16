@@ -1,0 +1,32 @@
+{% import '@onedrivestatus/_macros.html.twig' as m %}
+<div class="card">
+   <div class="card-body">
+      <table class="table">
+         <tr><th class="w-25">{{ __('Computer') }}</th><td>{{ row.computer_link is not empty ? row.computer_link|raw : '-' }}</td></tr>
+         <tr><th>{{ __('Windows session', 'onedrivestatus') }}</th><td>{{ row.windows_user }}</td></tr>
+         <tr><th>{{ __('OneDrive account', 'onedrivestatus') }}</th><td>{{ m.account(row) }}</td></tr>
+         <tr><th>{{ __('Display name', 'onedrivestatus') }}</th><td>{{ row.display_name }}</td></tr>
+         <tr><th>{{ __('Tenant', 'onedrivestatus') }}</th><td>{{ row.tenant_id }}</td></tr>
+         <tr><th>{{ __('Synced folder', 'onedrivestatus') }}</th><td>{{ row.user_folder }}</td></tr>
+         <tr><th>{{ __('GLPI user', 'onedrivestatus') }}</th><td>{{ row.user_link is not empty ? row.user_link|raw : '-' }}</td></tr>
+         <tr><th>{{ __('Client running', 'onedrivestatus') }}</th><td>{{ m.yesno(row.is_running) }}</td></tr>
+         <tr><th>{{ __('Signed in', 'onedrivestatus') }}</th><td>{{ m.yesno(row.is_signed_in) }}</td></tr>
+         <tr><th>{{ __('Sync state', 'onedrivestatus') }}</th><td>{{ m.state(row) }}</td></tr>
+         <tr><th>{{ __('Raw value', 'onedrivestatus') }}</th><td>{{ row.sync_state_raw }}</td></tr>
+         <tr><th>{{ __('Client version', 'onedrivestatus') }}</th><td>{{ row.client_version }}</td></tr>
+         <tr><th>{{ __('Source', 'onedrivestatus') }}</th><td>{{ row.source }}</td></tr>
+         <tr><th>{{ __('Last report', 'onedrivestatus') }}</th><td>{{ m.freshness(row) }}</td></tr>
+      </table>
+   </div>
+   {% if canpurge %}
+      <div class="card-footer">
+         <form method="post" action="{{ item.getFormURL() }}">
+            <input type="hidden" name="id" value="{{ row.id }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" name="purge" value="1" class="btn btn-outline-danger">
+               <i class="ti ti-trash me-1"></i>{{ __('Delete permanently') }}
+            </button>
+         </form>
+      </div>
+   {% endif %}
+</div>

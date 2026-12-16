@@ -1,0 +1,79 @@
+<form method="post" action="{{ action }}">
+   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+   <input type="hidden" name="id" value="1">
+   <div class="card">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-device-desktop me-2"></i>{{ __('Reports from computers', 'onedrivestatus') }}</h3>
+      </div>
+      <div class="card-body">
+         <div class="row g-3">
+            <div class="col-md-6">
+               <label class="form-label" for="ods_stale">{{ __('Report considered outdated after (hours, 0 = never)', 'onedrivestatus') }}</label>
+               <input type="number" min="0" class="form-control" id="ods_stale" name="stale_hours" value="{{ fields.stale_hours }}">
+            </div>
+            <div class="col-md-6">
+               <label class="form-label" for="ods_retention">{{ __('Keep raw reports for (days, 0 = forever)', 'onedrivestatus') }}</label>
+               <input type="number" min="0" class="form-control" id="ods_retention" name="report_retention_days" value="{{ fields.report_retention_days }}">
+            </div>
+         </div>
+         <p class="text-muted mt-3 mb-0">
+            {{ __('Computers send their reports through the GLPI REST API (apirest.php) on the %s itemtype. See the README to create the service account and the API client.', 'onedrivestatus')|format(report_itemtype) }}
+         </p>
+      </div>
+
+      <div class="card-header border-top">
+         <h3 class="card-title"><i class="ti ti-cloud-computing me-2"></i>{{ __('Microsoft Graph (OneDrive usage of the tenant)', 'onedrivestatus') }}</h3>
+      </div>
+      <div class="card-body">
+         <div class="row g-3">
+            <div class="col-md-6">
+               <label class="form-label" for="ods_enabled">{{ __('Enable Microsoft Graph import', 'onedrivestatus') }}</label>
+               <select class="form-select" id="ods_enabled" name="graph_enabled">
+                  <option value="0" {{ fields.graph_enabled ? '' : 'selected' }}>{{ __('No') }}</option>
+                  <option value="1" {{ fields.graph_enabled ? 'selected' : '' }}>{{ __('Yes') }}</option>
+               </select>
+            </div>
+            <div class="col-md-6">
+               <label class="form-label" for="ods_period">{{ __('Usage report period', 'onedrivestatus') }}</label>
+               <select class="form-select" id="ods_period" name="graph_period">
+                  {% for key, label in periods %}
+                     <option value="{{ key }}" {{ fields.graph_period == key ? 'selected' : '' }}>{{ label }}</option>
+                  {% endfor %}
+               </select>
+            </div>
+            <div class="col-md-6">
+               <label class="form-label" for="ods_tenant">{{ __('Tenant ID (Directory ID)', 'onedrivestatus') }}</label>
+               <input type="text" class="form-control" id="ods_tenant" name="tenant_id" value="{{ fields.tenant_id }}" autocomplete="off">
+            </div>
+            <div class="col-md-6">
+               <label class="form-label" for="ods_client">{{ __('Application (client) ID', 'onedrivestatus') }}</label>
+               <input type="text" class="form-control" id="ods_client" name="client_id" value="{{ fields.client_id }}" autocomplete="off">
+            </div>
+            <div class="col-md-6">
+               <label class="form-label" for="ods_secret">{{ __('Client secret', 'onedrivestatus') }}</label>
+               <input type="password" class="form-control" id="ods_secret" name="client_secret" autocomplete="new-password"
+                      placeholder="{{ has_secret ? __('•••••••• (saved, leave empty to keep it)', 'onedrivestatus') : '' }}">
+               {% if has_secret %}
+                  <label class="form-check mt-2">
+                     <input type="checkbox" class="form-check-input" name="_clear_secret" value="1">
+                     <span class="form-check-label">{{ __('Clear the saved secret', 'onedrivestatus') }}</span>
+                  </label>
+               {% endif %}
+            </div>
+            <div class="col-md-6">
+               <label class="form-label" for="ods_inactive">{{ __('Flag as inactive with no OneDrive activity for (days, 0 = never)', 'onedrivestatus') }}</label>
+               <input type="number" min="0" class="form-control" id="ods_inactive" name="inactive_days" value="{{ fields.inactive_days }}">
+            </div>
+         </div>
+         <p class="text-muted mt-3 mb-0">
+            {{ __('Required application permission: Reports.Read.All (with admin consent). The "syncGraph" automatic action runs once a day.', 'onedrivestatus') }}
+         </p>
+      </div>
+
+      <div class="card-footer">
+         <button type="submit" name="update" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ _x('button', 'Save') }}</button>
+         <button type="submit" name="test_graph" value="1" class="btn btn-outline-secondary">{{ __('Test Microsoft Graph connection', 'onedrivestatus') }}</button>
+         <button type="submit" name="import_graph" value="1" class="btn btn-outline-secondary">{{ __('Import now', 'onedrivestatus') }}</button>
+      </div>
+   </div>
+</form>

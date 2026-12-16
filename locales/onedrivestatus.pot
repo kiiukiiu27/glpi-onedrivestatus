@@ -1,0 +1,303 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: onedrivestatus 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/kiiukiiu27/glpi-onedrivestatus/issues\n"
+"Language: \n"
+"PO-Revision-Date: 2026-12-11 00:00+0000\n"
+"Last-Translator: kiiukiiu27\n"
+"Language-Team: French\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#, php-format
+msgid "%1$d OneDrive accounts imported, %2$d matched to a GLPI user."
+msgstr ""
+
+#, php-format
+msgid "%1$s active / %2$s"
+msgstr ""
+
+msgid "(signed out)"
+msgstr ""
+
+msgid "180 days"
+msgstr ""
+
+msgid "30 days"
+msgstr ""
+
+msgid "7 days"
+msgstr ""
+
+msgid "90 days"
+msgstr ""
+
+msgid "Account"
+msgstr ""
+
+msgid "Account type"
+msgstr ""
+
+msgid "Application (client) ID"
+msgstr ""
+
+msgid "Clear the saved secret"
+msgstr ""
+
+msgid "Client running"
+msgstr ""
+
+msgid "Client secret"
+msgstr ""
+
+msgid "Client version"
+msgstr ""
+
+#, php-format
+msgid "Computers send their reports through the GLPI REST API (apirest.php) on the %s itemtype. See the README to create the service account and the API client."
+msgstr ""
+
+msgid "Data as of"
+msgstr ""
+
+msgid "Deleted"
+msgstr ""
+
+msgid "Detail"
+msgstr ""
+
+msgid "Detection method"
+msgstr ""
+
+msgid "Display name"
+msgstr ""
+
+msgid "Enable Microsoft Graph import"
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Files"
+msgstr ""
+
+msgid "Flag as inactive with no OneDrive activity for (days, 0 = never)"
+msgstr ""
+
+msgid "GLPI user"
+msgstr ""
+
+msgid "Import now"
+msgstr ""
+
+msgid "Import OneDrive usage from Microsoft Graph"
+msgstr ""
+
+msgid "Inactive"
+msgstr ""
+
+msgid "Keep raw reports for (days, 0 = forever)"
+msgstr ""
+
+msgid "Last activity"
+msgstr ""
+
+msgid "Last report"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "method:"
+msgstr ""
+
+msgid "Microsoft 365 OneDrive account"
+msgid_plural "Microsoft 365 OneDrive accounts"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Microsoft Graph (OneDrive usage of the tenant)"
+msgstr ""
+
+msgid "Microsoft Graph configuration is incomplete (tenant, client ID or secret)."
+msgstr ""
+
+#, php-format
+msgid "Microsoft Graph connection OK: %d OneDrive accounts in the report."
+msgstr ""
+
+msgid "Microsoft Graph error:"
+msgstr ""
+
+msgid "Microsoft Graph import is disabled in the plugin configuration."
+msgstr ""
+
+msgid "Microsoft Graph import is not enabled."
+msgstr ""
+
+msgid "Never"
+msgstr ""
+
+msgid "No account"
+msgstr ""
+
+msgid "No computer reports a OneDrive account for this user."
+msgstr ""
+
+msgid "No Microsoft Graph data for this user (UPN not matched or no OneDrive provisioned)."
+msgstr ""
+
+msgid "No recent report for this computer"
+msgstr ""
+
+#, php-format
+msgid "No report for more than %d h"
+msgstr ""
+
+msgid "No report received for this computer. Check that the collector script is deployed."
+msgstr ""
+
+msgid "Not configured"
+msgstr ""
+
+msgid "OneDrive account"
+msgstr ""
+
+msgid "OneDrive accounts"
+msgstr ""
+
+msgid "OneDrive in Microsoft 365"
+msgstr ""
+
+msgid "OneDrive not running"
+msgstr ""
+
+msgid "OneDrive on the user's computers"
+msgstr ""
+
+msgid "OneDrive on this computer"
+msgstr ""
+
+msgid "OneDrive report"
+msgid_plural "OneDrive reports"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "OneDrive report: computer not identified"
+msgstr ""
+
+msgid "OneDrive report: invalid JSON or no \"sessions\" key"
+msgstr ""
+
+msgid "OneDrive report: missing payload"
+msgstr ""
+
+msgid "OneDrive report: payload too large"
+msgstr ""
+
+msgid "OneDrive reports (API account)"
+msgstr ""
+
+msgid "OneDrive state"
+msgid_plural "OneDrive states"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "OneDrive state of computers"
+msgstr ""
+
+msgid "OneDrive Status configuration"
+msgstr ""
+
+msgid "Open OneDrive"
+msgstr ""
+
+msgid "Outdated"
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Personal"
+msgstr ""
+
+msgid "Processing"
+msgstr ""
+
+msgid "Purge old OneDrive raw reports"
+msgstr ""
+
+msgid "Raw value"
+msgstr ""
+
+msgid "Received on"
+msgstr ""
+
+msgid "Received reports"
+msgstr ""
+
+msgid "Report considered outdated after (hours, 0 = never)"
+msgstr ""
+
+msgid "Reports from computers"
+msgstr ""
+
+msgid "Required application permission: Reports.Read.All (with admin consent). The \"syncGraph\" automatic action runs once a day."
+msgstr ""
+
+msgid "Signed in"
+msgstr ""
+
+msgid "Signed out"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+msgid "Sync state"
+msgstr ""
+
+msgid "Synced folder"
+msgstr ""
+
+msgid "Syncing"
+msgstr ""
+
+msgid "Tenant"
+msgstr ""
+
+msgid "Tenant ID (Directory ID)"
+msgstr ""
+
+msgid "Test Microsoft Graph connection"
+msgstr ""
+
+msgid "Unexpected token response from Microsoft Entra ID."
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "Up to date"
+msgstr ""
+
+msgid "Usage report period"
+msgstr ""
+
+msgid "Warning: user names are concealed in Microsoft 365 reports. Disable this option in the Microsoft 365 admin center (Settings > Org settings > Reports)."
+msgstr ""
+
+msgid "Windows session"
+msgstr ""
+
+msgid "Work or school"
+msgstr ""
+
+msgid "•••••••• (saved, leave empty to keep it)"
+msgstr ""
+

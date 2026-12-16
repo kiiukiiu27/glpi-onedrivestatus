@@ -1,0 +1,9 @@
+# Files not shipped in the release archive
+/.gitattributes   export-ignore
+/.gitignore       export-ignore
+/.github          export-ignore
+/tools            export-ignore
+/screenshots      export-ignore
+/pics             export-ignore
+/onedrivestatus.xml export-ignore
+/GUIDE-PUBLICATION.md export-ignore

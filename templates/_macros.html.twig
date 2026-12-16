@@ -1,0 +1,34 @@
+{% macro yesno(value) %}
+   {% if value %}
+      <span class="badge bg-success text-white">{{ __('Yes') }}</span>
+   {% else %}
+      <span class="badge bg-danger text-white">{{ __('No') }}</span>
+   {% endif %}
+{% endmacro %}
+
+{% macro account(row) %}
+   {% if row.upn is empty and row.account_slot is empty %}
+      <span class="text-muted">{{ __('No account', 'onedrivestatus') }}</span>
+   {% else %}
+      {{ row.upn is not empty ? row.upn : __('(signed out)', 'onedrivestatus') }}
+      <br><small class="text-muted">{{ row.type_label }}{% if row.account_slot is not empty %} · {{ row.account_slot }}{% endif %}</small>
+   {% endif %}
+{% endmacro %}
+
+{% macro state(row) %}
+   {{ row.state_badge|raw }}
+   {% if row.sync_detail is not empty or row.status_method is not empty %}
+      <br><small class="text-muted">
+         {{ row.sync_detail }}
+         {% if row.sync_detail is not empty and row.status_method is not empty %} · {% endif %}
+         {% if row.status_method is not empty %}{{ __('method:', 'onedrivestatus') }} {{ row.status_method }}{% endif %}
+      </small>
+   {% endif %}
+{% endmacro %}
+
+{% macro freshness(row) %}
+   {{ row.date_report_h }}
+   {% if row.is_stale %}
+      <span class="badge bg-warning text-dark" title="{{ __('No recent report for this computer', 'onedrivestatus') }}">{{ __('Outdated', 'onedrivestatus') }}</span>
+   {% endif %}
+{% endmacro %}

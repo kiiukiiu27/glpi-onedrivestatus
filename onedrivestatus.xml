@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+   <name>OneDrive Status</name>
+   <key>onedrivestatus</key>
+   <state>stable</state>
+   <logo>https://raw.githubusercontent.com/kiiukiiu27/glpi-onedrivestatus/main/onedrivestatus.png</logo>
+   <description>
+      <short>
+         <en>See the sign-in and sync state of the OneDrive client of each user on every computer of your fleet.</en>
+         <fr>Visualisez l'état de connexion et de synchronisation du client OneDrive de chaque utilisateur sur tous les postes du parc.</fr>
+      </short>
+      <long>
+         <en>
+OneDrive Status adds a **OneDrive** tab on computers and users, and a **Tools &gt; OneDrive** list with a summary of states.
+
+* A PowerShell collector (provided, deployable with GLPI Agent, GPO or Intune) reads, for every open Windows session, the OneDrive accounts (UPN, tenant, synced folder), whether the client is running, and the sync state (up to date, syncing, paused, error, signed out...).
+* Reports are sent through the standard GLPI REST API with a service account that can only send reports.
+* Computers are matched by UUID, serial number or name; GLPI users by UPN, e-mail or Windows login.
+* Optional Microsoft Graph import (Reports.Read.All): last OneDrive activity, files and storage per user.
+* Outdated reports are flagged; raw reports are kept for diagnostics and purged automatically.
+
+Compatible with GLPI 10.0.11+ and 11.0.
+         </en>
+         <fr>
+OneDrive Status ajoute un onglet **OneDrive** sur les ordinateurs et les utilisateurs, et une liste **Outils &gt; OneDrive** avec un résumé des états.
+
+* Un collecteur PowerShell (fourni, déployable par GLPI Agent, GPO ou Intune) relève, pour chaque session Windows ouverte, les comptes OneDrive (UPN, tenant, dossier synchronisé), si le client est lancé, et l'état de synchronisation (à jour, en cours, en pause, en erreur, déconnecté...).
+* Les rapports passent par l'API REST standard de GLPI, avec un compte de service qui ne peut qu'envoyer des rapports.
+* Les postes sont rapprochés par UUID, numéro de série ou nom ; les utilisateurs GLPI par UPN, e-mail ou login Windows.
+* Import Microsoft Graph facultatif (Reports.Read.All) : dernière activité OneDrive, fichiers et stockage par utilisateur.
+* Les rapports trop anciens sont signalés ; les rapports bruts sont conservés pour diagnostic puis purgés automatiquement.
+
+Compatible GLPI 10.0.11+ et 11.0.
+         </fr>
+      </long>
+   </description>
+   <homepage>https://github.com/kiiukiiu27/glpi-onedrivestatus</homepage>
+   <download>https://github.com/kiiukiiu27/glpi-onedrivestatus/releases</download>
+   <issues>https://github.com/kiiukiiu27/glpi-onedrivestatus/issues</issues>
+   <readme>https://github.com/kiiukiiu27/glpi-onedrivestatus/blob/main/README.md</readme>
+   <authors>
+      <author>kiiukiiu27</author>
+   </authors>
+   <versions>
+      <version>
+         <num>1.0.0</num>
+         <compatibility>~10.0.11</compatibility>
+         <download_url>https://github.com/kiiukiiu27/glpi-onedrivestatus/releases/download/1.0.0/glpi-onedrivestatus-1.0.0.tar.bz2</download_url>
+      </version>
+      <version>
+         <num>1.0.0</num>
+         <compatibility>~11.0.0</compatibility>
+         <download_url>https://github.com/kiiukiiu27/glpi-onedrivestatus/releases/download/1.0.0/glpi-onedrivestatus-1.0.0.tar.bz2</download_url>
+      </version>
+   </versions>
+   <langs>
+      <lang>en_GB</lang>
+      <lang>fr_FR</lang>
+   </langs>
+   <license>GPL v3+</license>
+   <tags>
+      <en>
+         <tag>onedrive</tag>
+         <tag>microsoft 365</tag>
+         <tag>sync</tag>
+         <tag>inventory</tag>
+         <tag>monitoring</tag>
+      </en>
+      <fr>
+         <tag>onedrive</tag>
+         <tag>microsoft 365</tag>
+         <tag>synchronisation</tag>
+         <tag>inventaire</tag>
+         <tag>supervision</tag>
+      </fr>
+   </tags>
+   <screenshots>
+      <screenshot>https://raw.githubusercontent.com/kiiukiiu27/glpi-onedrivestatus/main/screenshots/list.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/kiiukiiu27/glpi-onedrivestatus/main/screenshots/computer.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/kiiukiiu27/glpi-onedrivestatus/main/screenshots/user.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/kiiukiiu27/glpi-onedrivestatus/main/screenshots/config.png</screenshot>
+   </screenshots>
+</root>
