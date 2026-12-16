@@ -38,6 +38,7 @@ Compatible GLPI 10.0.11+ et 11.0.
    <download>https://github.com/kiiukiiu27/glpi-onedrivestatus/releases</download>
    <issues>https://github.com/kiiukiiu27/glpi-onedrivestatus/issues</issues>
    <readme>https://github.com/kiiukiiu27/glpi-onedrivestatus/blob/main/README.md</readme>
+   <changelog>https://github.com/kiiukiiu27/glpi-onedrivestatus/blob/main/CHANGELOG.md</changelog>
    <authors>
       <author>kiiukiiu27</author>
    </authors>
